@@ -37,13 +37,47 @@ This repository holds the group's six-week object-oriented programming project.
 ## Documents
 
 - `docs/week1/KPFL_Week_1_Requirements_and_Design.pdf`: the Week 1 requirements and design document (requirements, actors and rules, use cases, design decisions, persistence, test plan, UML diagram and console menu).
-- `docs/kpfl-uml-week1.drawio`: UML class diagram (open it at app.diagrams.net).
+- `docs/kpfl-uml-week1.drawio`: Week 1 UML class diagram (open it at app.diagrams.net).
+- `docs/kpfl-uml-week5.drawio`: updated UML matching the final code (two pages).
 - `docs/contribution-log.md`: weekly record of what each member did.
 
 ## How to compile and run
 
-The program is not written yet. These instructions will be completed in Week 2, once the console prototype has a `main` method. The expected steps are:
+Requires a JDK, Java 17 or later (check with `java -version` and `javac -version`). Run every command from the repository root, the folder that contains `src`, `test` and `data`. Do not run from inside `src` or `src/ui`.
 
-1. Install a JDK (Java 17 or later).
-2. Compile all sources into an `out` folder.
-3. Run the main class from `out`.
+**Compile**
+
+Windows (PowerShell):
+
+```
+mkdir out -Force
+javac -d out (Get-ChildItem -Recurse src -Filter *.java).FullName
+```
+
+Mac or Linux:
+
+```
+mkdir -p out
+javac -d out $(find src -name '*.java')
+```
+
+**Run the program**
+
+```
+java -cp out ui.Main
+```
+
+Menu option 5 saves the data to `data/saved/` and exits. The next run loads the saved data. The `data/saved/` folder is ignored by Git.
+
+**Run the tests**
+
+The tests are plain Java programs in `test/` (no JUnit). Each prints `Passed: N Failed: 0`.
+
+```
+javac -d out -cp out test/ModelTest.java
+java -cp out ModelTest
+```
+
+Repeat for `FixtureTest`, `LeagueTest`, `TicketTest`, `ShopTest`, `RandomAccessTest` and `StorageTest`.
+
+**VS Code:** Code Runner compiles only the open file and fails with "package does not exist". Use the terminal commands above.
