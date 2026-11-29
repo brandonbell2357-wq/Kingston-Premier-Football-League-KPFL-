@@ -248,6 +248,34 @@ public class FootballLeague {
         return fixture.sellTickets(spectator, category, quantity);
     }
 
+    /*
+      Sells tickets and takes payment in one step. The total (ticket price x quantity, GCT included)
+      must be covered by the amount paid (BR7); if not, nothing is issued. Use Sale.gctIncludedIn
+      for the GCT part and amountPaid minus the total for the change.
+     */
+    public List<Ticket> sellTickets(String fixtureId, String spectatorId, TicketCategory category, int quantity,
+                                    java.math.BigDecimal amountPaid)
+            throws InvalidDataException, NotFoundException, FixtureStateException,
+                   StadiumCapacityExceededException, exception.InsufficientPaymentException {
+        Fixture fixture = findFixture(fixtureId);
+        if (category == null) {
+            throw new InvalidDataException("Ticket category cannot be empty.");
+        }
+        if (quantity < 1) {
+            throw new InvalidDataException("Ticket quantity must be at least 1 (value given: " + quantity + ").");
+        }
+        if (amountPaid == null || amountPaid.signum() < 0) {
+            throw new InvalidDataException("Amount paid cannot be empty or negative.");
+        }
+        java.math.BigDecimal total = category.priceFor(fixture.getStadium().getTicketPrice())
+                .multiply(java.math.BigDecimal.valueOf(quantity));
+        if (amountPaid.compareTo(total) < 0) {
+            throw new exception.InsufficientPaymentException("Payment of $" + amountPaid.setScale(2, java.math.RoundingMode.HALF_UP)
+                    + " is less than the ticket total of $" + total.setScale(2, java.math.RoundingMode.HALF_UP) + ".");
+        }
+        return sellTickets(fixtureId, spectatorId, category, quantity);
+    }
+
     // ---------- Results and standings (BR5, BR8) ----------
 
     /*

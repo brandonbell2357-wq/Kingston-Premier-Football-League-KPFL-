@@ -1,6 +1,6 @@
 # KPFL Project: Contribution Log
 
-Group members: Brandon Bell, Theo-Jean Forester, Landon Williams, Lamar Martin, Roshaun Irving
+Group members: Brandon Bell, Theo-Jean Forester, Landan Williams, Lamar Martin, Roshaun Irving
 Repository: https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-
 Where this file lives: `docs/contribution-log.md`
 
@@ -30,8 +30,7 @@ Where this file lives: `docs/contribution-log.md`
 | --- | --- | --- | --- | --- |
 | Brandon Bell | Project and integration lead | Set up the repository folders, reviewed the requirements document, Created the UML class diagram and contributed to finding requirements| 3.5| [Week 1 requirements PDF](week1/KPFL_Week_1_Requirements_and_Design.pdf) |
 | Theo-Jean Forester | TBD (roles not yet assigned) | | | |
-| Landon Williams | TBD (roles not yet assigned) | | | |
-| Roshaun Irving | TBD (role not yet assigned) |  |  |  |
+| Landan Williams | TBD (roles not yet assigned) | | | |
 | Lamar Martin| Fixtures & Stadiums Lead |Audited the 28-case initial test plan matrix across normal, boundary and invalid scenarios. Verified all 13 OOP relationship justifications (inheritance, aggregation, composition, association) against domain model requirements. | 3 |  [Week 1 requirements PDF](week1/KPFL_Week_1_Requirements_and_Design.pdf) |
 
 ### Decisions made
@@ -48,10 +47,9 @@ Where this file lives: `docs/contribution-log.md`
 
 | Member | Task |
 | --- | --- |
-| Brandon Bell | Create the `Person` class and its subclasses, review the exceptions and fix errors in the menu |
+| Brandon Bell | |
 | Theo-Jean Forester | |
-| Landon Williams | |
-| Roshaun Irving |  |
+| Landan Williams | |
 | Lamar Martin| Implementation of staduim, footballteam entity in java|
 
 ### AI assistance and sources
@@ -72,8 +70,7 @@ Where this file lives: `docs/contribution-log.md`
 | --- | --- | --- | --- |
 | Brandon Bell |Created person class and its derived classes. Reviewed exceptions and fixing errors within the menu class.| 4| [Person refactor](https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-/commit/fc2a358), [MatchOfficial update](https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-/commit/9f9adfb), [Menu](https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-/commit/95b8c33), [PR #8](https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-/pull/8), [PR #11](https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-/pull/11) |
 | Theo-Jean Forester | | | |
-| Landon Williams | Creation Of custom exception classes and Implementing then on existing classes | 4| |
-| Roshaun Irving |  |  |  |
+| Landan Williams | Creation Of custom exception classes and Implementing then on existing classes | 4| |
 | Lamar Martin | Developed the Stadium and FootballTeam domain entity classes (field encapsulation and input validation) with AI assistance: Gemini drafted the code, and I checked, changed and tested it. The files were uploaded to the repository by Brandon Bell. Following an AI-assisted code review with (Claude), made and committed 4 fixes on branch fix/review-issues and raised issue #9 for the remaining cleanup, assigned to the authors. | 4.1 + (2) | src/model/Stadium.java, src/model/FootballTeam.java (uploaded by Brandon Bell),[pull request #10](https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-/pull/10), [issue #9](https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-/issues/9) |
 
 ### Decisions made
@@ -101,17 +98,16 @@ Problem 4: A team could be created with a squad size of 0. FootballTeam.setSquad
 Solution: Changed the check in setSquadSize() to squadSize < 1, with the message "Squad size must be at least 1".
 
 ### Remaining issues
-Remaining cleanup raised as issue #9 (not fixed yet): a personal VS Code workspace file committed in src/exception, a split package line in UnderageException.java, a stray /// line in FootballTeam.java, and wrong indentation in Coach.java. Assigned to Brandon Bell and Landon Williams, with step-by-step instructions in the issue.
+Remaining cleanup raised as issue #9 (not fixed yet): a personal VS Code workspace file committed in src/exception, a split package line in UnderageException.java, a stray /// line in FootballTeam.java, and wrong indentation in Coach.java. Assigned to Brandon Bell and Landan Williams, with step-by-step instructions in the issue.
 
 
 ### Plan for next week
 
 | Member | Task |
 | --- | --- |
-| Brandon Bell | Create the three Week 3 business-rule exceptions, merge the fixtures work with `main` and add the league class that holds teams and fixtures |
+| Brandon Bell | |
 | Theo-Jean Forester | |
-| Landon Williams |  |
-| Roshaun Irving |  |
+| Landan Williams |  |
 | Lamar Martin | Implement the Fixture class and match result recording (points for win/draw/loss), add any fixture-related exceptions, and collaborate on standings logic |
 
 ### AI assistance and sources
@@ -132,8 +128,7 @@ Used Claude (Anthropic) to review and compile the Week 2 code to explain a few o
 | --- | --- | --- | --- |
 | Brandon Bell | Created the three Week 3 business-rule exceptions (`TeamNotEligibleException`, `SchedulingConflictException`, `FixtureStateException`). Merged the fixtures work with `main`, added `FootballLeague` (lists of teams, stadiums, officials and fixtures; BR2 team clash and stadium clash checks; result recording and standings), connected the team, squad, stadium, official, fixture, result and standings menu options so each exception shows a clear message, added sample data for demonstrations, and wrote `LeagueTest` (60 checks). Reviewed, compiled and ran all three test files (171 checks). | 3 | [exceptions commit](https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-/commit/5b13c3f), [pull request #12](https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-/pull/12), [FootballLeague, menu and tests](https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-/commit/0746444), [pull request #16](https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-/pull/16), `src/model/FootballLeague.java`, `test/LeagueTest.java` |
 | Theo-Jean Forester | | | |
-| Landon Williams |Create the StandingsService(), MatchResult() & standingsEntry() classes| 3 | |
-| Roshaun Irving |  |  |  |
+| Landan Williams |Create the StandingsService(), MatchResult() & standingsEntry() classes| 3 | |
 | Lamar | | | |
 
 ### Decisions made
@@ -154,8 +149,7 @@ Used Claude (Anthropic) to review and compile the Week 2 code to explain a few o
 | --- | --- |
 | Brandon Bell | Search facilities and reports (`ReportService`) and their menu options |
 | Theo-Jean Forester | |
-| Landon Williams | |
-| Roshaun Irving |  |
+| Landan Williams | |
 | Lamar | |
 
 ### AI assistance and sources
@@ -175,8 +169,7 @@ Used Claude (Anthropic) to review and compile the Week 2 code to explain a few o
 | --- | --- | --- | --- |
 | Brandon Bell | Added `ReportService` with search for teams, players, stadiums and fixtures and three reports (league standings, team directory, stadium report), and connected them to the Reports menu. Cleaned the service code (removed an unused field) and merged the work through pull request #16. | 3 | [ReportService](https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-/commit/6a6d1f0), [service refactor](https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-/commit/2c1ab4a), [menu search and reports](https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-/commit/5c8d538), [pull request #16](https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-/pull/16), `src/service/ReportService.java` |
 | Theo-Jean Forester | | | |
-| Landon Williams | | | |
-| Roshaun Irving |  |  |  |
+| Landan Williams | | | |
 | Lamar | | | |
 
 ### Decisions made
@@ -194,8 +187,7 @@ Used Claude (Anthropic) to review and compile the Week 2 code to explain a few o
 | --- | --- |
 | Brandon Bell | Integrate all modules, update the UML to match the code, final testing and the demonstration |
 | Theo-Jean Forester | |
-| Landon Williams | |
-| Roshaun Irving |  |
+| Landan Williams | |
 | Lamar | |
 
 ### AI assistance and sources
@@ -206,33 +198,63 @@ Used Claude (Anthropic) to review and compile the Week 2 code to explain a few o
 
 ## Week 5: Integration, testing and defense
 
-**Dates worked:** 2026-11-27 to 2026-11-28
+**Dates worked:** November 26th & November 28th, 2026
 **Checkpoint deliverable:** full system, test report, user guide, technical report, reflections, demonstration
 
 ### Per-member entries
 
+Each member fills in their own row. Do not write for someone else.
+
 | Member | What I did | Hours | Evidence |
 | --- | --- | --- | --- |
-| Brandon Bell | Updated the UML to match the final code (new two-page diagram for the domain model and for exceptions, services and storage). Wrote the compile, run and test instructions in the README and added `out/` and `data/saved/` to `.gitignore`. Added Roshaun Irving to the README and this log. Compiled the whole project and ran all seven test programs (375 checks, all passing). Wrote the technical report. | TBC | `docs/kpfl-uml-week5.drawio`, README, `.gitignore`, `docs/contribution-log.md`, technical report |
+| Brandon Bell | | | |
 | Theo-Jean Forester | | | |
-| Landon Williams | | | |
-| Roshaun Irving |  |  |  |
+| Landan Williams | | | |
 | Lamar | | | |
+| Roshaun Irving | Worked on Week 5 integration, testing and refinement of the KPFL system with Claude (Anthropic). Reviewed the existing project and identified defects and areas needing improvement. Investigated the menu input-handling problem (one wrong answer ended a whole form and lost everything already typed) and proposed validation checks and retry loops to fix it. Drafted input-handling code and used Claude to review and correct it; the final `Menu.java` was produced with Claude and reviewed by me. The refined menu validates IDs, team registrations, stadium selections, dates and other inputs, and adds confirmation prompts, search handling and form validation. Worked on `test/Week5Test.java` (86 checks: sales-history persistence, jersey updates, ticket payments, update boundaries, and a complete match-day lifecycle with data reload) and the `run-tests` scripts. Ran the original test suite and verified 461 passing checks, then pulled the refinement changes and reran the updated suite: 596 checks passed with 0 failures. | 2 | `src/ui/Menu.java`, `src/model/FootballTeam.java`, `test/Week5Test.java`, `test/MenuInputTest.java`, `run-tests.sh`, `run-tests.ps1`, `docs/week5/Week5_Change_Log.md`, `docs/week5/Week5_Test_Report.md`, test run output, [commit or pull request link] |
+
+### What Claude assisted with in Week 5
+
+Claude (Anthropic) was used to draft the items below. Members reviewed, ran, changed and decided on them; what each member did is in their own row above and in the AI section at the end of this week. This list says what Claude was used for, not that Claude did all the work.
+
+- **Review and fixes:** reviewed the integrated program against the 12 core requirements and the 8 business rules (BR1 to BR8), and drafted the fixes: the shop sales history saved in `sales.txt` (D1), `FootballTeam.changeJerseyNumber` (D2), the menu options to update a team, player, coach and stadium, and payment for ticket sales (`src/storage/LeagueFileStorage.java`, `src/model/Sale.java`, `src/model/SaleItem.java`, `src/model/StadiumShop.java`, `src/model/FootballTeam.java`, `src/model/FootballLeague.java`).
+- **Menu input handling:** the final `src/ui/Menu.java`, in which every question repeats until the answer is valid, `cancel` returns to the menu, IDs must exist or be new, values are checked as typed, and forms say so when there is nothing to work with. Defects D3 to D9 and G3 are listed in `docs/week5/Week5_Change_Log.md`. A small model fix in `FootballTeam` makes player and coach IDs case-insensitive when adding and removing (D6).
+- **Tests, scripts and documents:** `test/Week5Test.java`, `test/MenuInputTest.java`, `run-tests.sh`, `run-tests.ps1` and the files in `docs/week5/` (User Guide, Test Report, Technical Report, Change Log, Demonstration Script and the presentation slides) were drafted with Claude. The test totals (461, then 596) come from running the suites, not from Claude.
+- **UML and README:** `docs/kpfl-uml-week5.drawio` (commit 1cdf1a9, pull request #22) and the compile, run and test instructions in `README.md` (commit d8a84d3, pull request #23). Both commits are authored as "Claude" and were merged by Brandon Bell.
 
 ### Decisions made
 
-- The Week 1 UML file is kept and the final diagram is a new file, so the design change from Week 1 to the final code can be shown (Brandon).
-- The README holds the compile and run steps and the technical report repeats them in an appendix (Brandon).
-- The minimum player age (16) and treating GCT as already included in shop prices stay as placeholders until the lecturer confirms them (Brandon).
+- Week 5 is integration, testing and refinement, so no new modules were added. The work was a full review of the program, the 12 core requirements and the 8 business rules, then fixes based on the review.
+- Shop sales history is saved in a new sequential file `sales.txt`; an older save folder without it still loads (no sales yet).
+- A player's jersey number is changed through `FootballTeam.changeJerseyNumber` so the unique-jersey rule cannot be bypassed.
+- Ticket sales now take payment (BR7) and show subtotal, GCT, total and change like the shop.
+- Every menu question repeats until the answer is valid, and typing `cancel` at any question returns to the menu (end of input does the same, so no loop can run forever).
+- Values that the fixed-length files could not hold are refused when typed (product ID 10 characters, product and team names 30, size 10, spectator ID 15, fixture ID 12), because otherwise "Save Data & Exit" fails.
+- Recording a result and removing a player or coach ask for y/n confirmation because they cannot be undone.
+- Only an identical date and time is still treated as a clash (earlier group decision); the minimum player age stays 16. Both are to be confirmed with the lecturer.
 
 ### Problems and how they were solved
 
-- The Week 1 UML had no `Sale`, `SaleItem`, `StandingsEntry` or enum classes and used `double` for money. The diagram was rebuilt from the final code instead of patched (Brandon).
-- The `data/saved/` folder was committed on the Week 4 branch. A `.gitignore` rule was added, and the saved files still have to be removed from Git with `git rm -r --cached data/saved` (Brandon).
+- **Menu input handling (D3 to D9, G3):** during testing, invalid answers during fixture creation could cause the entire form to fail, forcing users to re-enter everything already typed. Similar problems affected searches and other forms. Solution: input validation, retry loops, confirmation prompts and cancellation handling, so invalid answers are checked as they are entered and corrected without restarting the form. The menu numbers and options were kept unchanged. The individual changes are in `docs/week5/Week5_Change_Log.md`.
+- **D1:** after a restart the shop report lost all sales, units sold and GCT collected, because only the product stock was saved. Found by making a sale, exiting, restarting and opening the report. Fixed with `sales.txt` and tested in `Week5Test`.
+- **D2:** the jersey number could be changed to one already used in the team. Fixed with `changeJerseyNumber`.
+- **Gaps:** the menus could not update a team, player, coach or stadium (FR1 to FR3) and ticket sales had no payment. Added menu options and payment.
+- **Test proof:** to show the new test can fail, the sales-saving fix was removed on purpose: five checks failed and the test crashed on the missing sales, then the fix was restored and all checks passed again.
+- Full details and the test evidence are in `docs/week5/Week5_Test_Report.md`.
+
+### Plan for the demonstration
+
+| Member | Task |
+| --- | --- |
+| Brandon Bell | |
+| Theo-Jean Forester | |
+| Landan Williams | |
+| Lamar | |
+| Roshaun Irving | |
 
 ### AI assistance and sources
 
-- Brandon Bell: the Week 5 UML diagram, the README run instructions and the technical report were drafted with Claude (Anthropic). I reviewed them against the code, and Claude ran the compile and the test programs to check the results. The group must still check the technical report's team table.
+Roshaun Irving: I used Claude (Anthropic) for the Week 5 menu refinement. I asked Claude to analyze the existing code and identify weaknesses and errors in the input-handling process. After reviewing the problems it found, I suggested introducing validation checks and retry loops so users do not lose previously entered information when they make a mistake, drafted code for the proposed improvements and asked Claude to review and correct it. The final `Menu.java`, the `FootballTeam` ID fix, `MenuInputTest`, the `run-tests` scripts and the updated documents were produced with Claude from my description of the problem and the output. I reviewed the changes, ran the test and used Claude to help review the test results and prepare this contribution log.
 
 ---
 
@@ -244,6 +266,6 @@ Each member keeps short notes here during the project and turns them into the fi
 | --- | --- | --- |
 | Brandon Bell | | |
 | Theo-Jean Forester | | |
-| Landon Williams | | |
-| Roshaun Irving |  |  |
+| Landan Williams | | |
 | Lamar | | |
+| Roshaun Irving | 5 | I learned the importance of input validation, regression testing and integration when developing a larger application. One challenge was identifying how invalid user input could interrupt forms and cause users to lose previously entered information. I also gained experience running automated tests, checking persistence after restarting the application and verifying that changes did not break existing functionality. |

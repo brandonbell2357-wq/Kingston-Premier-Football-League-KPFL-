@@ -76,8 +76,12 @@ public class Sale {
 
     // The GCT contained in the total: total x 15 / 115.
     public BigDecimal getTax() {
-        BigDecimal rate = GCT_RATE;
-        return getTotal().multiply(rate).divide(BigDecimal.ONE.add(rate), 2, RoundingMode.HALF_UP);
+        return gctIncludedIn(getTotal());
+    }
+
+    // The GCT contained in any GCT-inclusive amount (also used for ticket receipts).
+    public static BigDecimal gctIncludedIn(BigDecimal inclusiveAmount) {
+        return inclusiveAmount.multiply(GCT_RATE).divide(BigDecimal.ONE.add(GCT_RATE), 2, RoundingMode.HALF_UP);
     }
 
     // The total before GCT. Subtotal + tax always equals the total exactly.
@@ -115,6 +119,29 @@ public class Sale {
         this.saleId = saleId;
         this.amountPaid = paid.setScale(2, RoundingMode.HALF_UP);
         this.completedAt = LocalDateTime.now().withNano(0);
+    }
+
+    /*
+      Rebuilds a completed sale from saved data. The stock was already reduced when the sale
+      was first made, so this does not touch any product's stock.
+     */
+    public static Sale restore(String saleId, Spectator customer, List<SaleItem> items,
+                               BigDecimal amountPaid, LocalDateTime completedAt) throws InvalidDataException {
+        if (saleId == null || saleId.trim().isEmpty()) {
+            throw new InvalidDataException("A saved sale needs an ID.");
+        }
+        if (items == null || items.isEmpty()) {
+            throw new InvalidDataException("Saved sale " + saleId + " has no items.");
+        }
+        Sale sale = new Sale(customer);
+        sale.items.addAll(items);
+        if (amountPaid == null || amountPaid.compareTo(sale.getTotal()) < 0) {
+            throw new InvalidDataException("Saved sale " + saleId + " was paid less than its total.");
+        }
+        sale.saleId = saleId.trim();
+        sale.amountPaid = amountPaid.setScale(2, RoundingMode.HALF_UP);
+        sale.completedAt = completedAt;
+        return sale;
     }
 
     public boolean isCompleted() {

@@ -11,6 +11,8 @@ import model.LeagueCommissioner;
 import model.MatchOfficial;
 import model.Player;
 import model.Product;
+import model.Sale;
+import model.SaleItem;
 import model.Spectator;
 import model.Stadium;
 import model.TeamStatus;
@@ -24,6 +26,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
@@ -44,8 +47,10 @@ import java.util.List;
     spectators.txt one spectator per line
     products.dat   the shop's products  (RANDOM ACCESS, fixed-length records: see RandomAccessRecords)
     tickets.dat    every ticket sold    (RANDOM ACCESS, fixed-length records: see RandomAccessRecords)
+    sales.txt      one line per item of every completed shop sale (Week 5: the sales history was not
+                   saved before, so the shop report restarted from zero after a reload)
 
-  spectators.txt, products.dat and tickets.dat were added in Week 4. A folder saved before then
+  spectators.txt, products.dat and tickets.dat were added in Week 4 and sales.txt in Week 5. A folder saved before then
   does not have them, so a missing one simply means "none yet".
 
   Standings are not stored: they are rebuilt from the completed fixtures.
@@ -68,10 +73,11 @@ public class LeagueFileStorage {
     public static final String SPECTATORS_FILE = "spectators.txt";
     public static final String PRODUCTS_FILE = "products.dat";
     public static final String TICKETS_FILE = "tickets.dat";
+    public static final String SALES_FILE = "sales.txt";
 
     private static final String[] ALL_FILES = {
             LEAGUE_FILE, STADIUMS_FILE, OFFICIALS_FILE, TEAMS_FILE, PLAYERS_FILE, COACHES_FILE, FIXTURES_FILE,
-            SPECTATORS_FILE, PRODUCTS_FILE, TICKETS_FILE
+            SPECTATORS_FILE, PRODUCTS_FILE, TICKETS_FILE, SALES_FILE
     };
 
     private static final String SEPARATOR = "|";
@@ -156,6 +162,14 @@ public class LeagueFileStorage {
         for (Spectator sp : league.getSpectators()) {
             spectatorLines.add(line(sp.getId(), sp.getName(), sp.getAge(), sp.getGender()));
         }
+        List<String> saleLines = new ArrayList<>();
+        for (Sale sale : league.getShop().getSales()) {
+            for (SaleItem item : sale.getItems()) {
+                saleLines.add(line(sale.getSaleId(), sale.getCustomer() == null ? "" : sale.getCustomer().getId(),
+                        sale.getAmountPaid().toPlainString(), sale.getCompletedAt(),
+                        item.getProduct().getProductId(), item.getQuantity(), item.getUnitPrice().toPlainString()));
+            }
+        }
         List<Ticket> allTickets = new ArrayList<>();
         for (Fixture f : league.getFixtures()) {
             allTickets.addAll(f.getTickets());
@@ -172,6 +186,7 @@ public class LeagueFileStorage {
             write(COACHES_FILE, coachLines);
             write(FIXTURES_FILE, fixtureLines);
             write(SPECTATORS_FILE, spectatorLines);
+            write(SALES_FILE, saleLines);
             RandomAccessRecords.writeProducts(directory.resolve(PRODUCTS_FILE + ".tmp"), league.getShop().getProducts());
             RandomAccessRecords.writeTickets(directory.resolve(TICKETS_FILE + ".tmp"), allTickets);
             // ...then replace the real files.
@@ -317,7 +332,42 @@ public class LeagueFileStorage {
             Spectator spectator = league.findSpectator(row.spectatorId());
             fixture.restoreTicket(row.ticketId(), spectator, toCategory(row.category()), row.price());
         }
+        loadSales(league);
         return league;
+    }
+
+    // Rebuilds the completed shop sales (consecutive lines with the same sale ID are one sale).
+    private void loadSales(FootballLeague league) throws KPFLException {
+        if (!Files.exists(directory.resolve(SALES_FILE))) {
+            return;   // saved before Week 5: no sales history yet
+        }
+        String currentId = null;
+        String customerId = null;
+        BigDecimal paid = null;
+        LocalDateTime when = null;
+        List<SaleItem> items = new ArrayList<>();
+        for (String[] r : read(SALES_FILE, 7)) {
+            if (currentId != null && !currentId.equalsIgnoreCase(r[0])) {
+                league.getShop().restoreSale(Sale.restore(currentId, customerOrNull(league, customerId), items, paid, when));
+                items = new ArrayList<>();
+            }
+            currentId = r[0];
+            customerId = r[1];
+            paid = toMoney(r[2]);
+            try {
+                when = LocalDateTime.parse(r[3].trim());
+            } catch (DateTimeParseException e) {
+                throw new DataFileException(SALES_FILE + ": \"" + r[3] + "\" is not a valid date and time.", e);
+            }
+            items.add(new SaleItem(league.getShop().findProduct(r[4]), toInt(SALES_FILE, r[5]), toMoney(r[6])));
+        }
+        if (currentId != null) {
+            league.getShop().restoreSale(Sale.restore(currentId, customerOrNull(league, customerId), items, paid, when));
+        }
+    }
+
+    private static Spectator customerOrNull(FootballLeague league, String spectatorId) throws KPFLException {
+        return spectatorId.isEmpty() ? null : league.findSpectator(spectatorId);
     }
 
     private static TicketCategory toCategory(String text) throws DataFileException {

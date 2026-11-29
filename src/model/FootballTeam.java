@@ -76,7 +76,7 @@ public class FootballTeam {
             throw new SquadFullException("The squad is full (maximum " + squadSize + " players).");
         }
         for (Player existing : players) {
-            if (existing.getId().equals(player.getId())) {
+            if (existing.getId().equalsIgnoreCase(player.getId())) {
                 throw new DuplicateEntryException("A player with ID " + player.getId() + " is already on this team.");
             }
             if (existing.getJerseyNumber() == player.getJerseyNumber()) {
@@ -86,6 +86,40 @@ public class FootballTeam {
         players.add(player);
     }
 
+    // The player with this id, or NotFoundException.
+    public Player findPlayer(String playerId) throws NotFoundException {
+        String wanted = playerId == null ? "" : playerId.trim();
+        for (Player player : players) {
+            if (player.getId().equalsIgnoreCase(wanted)) {
+                return player;
+            }
+        }
+        throw new NotFoundException("No player with ID " + wanted + " is on this team.");
+    }
+
+    // The coach with this id, or NotFoundException.
+    public Coach findCoach(String coachId) throws NotFoundException {
+        String wanted = coachId == null ? "" : coachId.trim();
+        for (Coach coach : coaches) {
+            if (coach.getId().equalsIgnoreCase(wanted)) {
+                return coach;
+            }
+        }
+        throw new NotFoundException("No coach with ID " + wanted + " is on this team.");
+    }
+
+    // Changes a player's jersey number, keeping numbers unique within the team (same rule as addPlayer).
+    public void changeJerseyNumber(String playerId, int newNumber)
+            throws InvalidDataException, NotFoundException, DuplicateEntryException {
+        Player player = findPlayer(playerId);
+        for (Player other : players) {
+            if (other != player && other.getJerseyNumber() == newNumber) {
+                throw new DuplicateEntryException("Jersey number " + newNumber + " is already taken.");
+            }
+        }
+        player.setJerseyNumber(newNumber);   // also checks the 1-99 range
+    }
+
     // Removes the player with the given id. Throws if nobody with that id is on the team.
     public void removePlayer(String playerId) throws NotFoundException {
         boolean removed = false;
@@ -93,7 +127,7 @@ public class FootballTeam {
 
         while (iterator.hasNext()) {
             Player player = iterator.next();
-            if (player.getId().equals(playerId)) {
+            if (player.getId().equalsIgnoreCase(playerId == null ? "" : playerId.trim())) {
                 iterator.remove();
                 removed = true;
             }
@@ -110,7 +144,7 @@ public class FootballTeam {
             throw new InvalidDataException("Coach cannot be null.");
         }
         for (Coach existing : coaches) {
-            if (existing.getId().equals(coach.getId())) {
+            if (existing.getId().equalsIgnoreCase(coach.getId())) {
                 throw new DuplicateEntryException("A coach with ID " + coach.getId() + " is already on this team.");
             }
         }
@@ -119,7 +153,7 @@ public class FootballTeam {
 
     // Removes the coach with the given id. Throws if nobody with that id is on the team
     public void removeCoach(String coachId) throws NotFoundException {
-        boolean removed = coaches.removeIf(c -> c.getId().equals(coachId));
+        boolean removed = coaches.removeIf(c -> c.getId().equalsIgnoreCase(coachId == null ? "" : coachId.trim()));
         if (!removed) {
             throw new NotFoundException("No coach with ID " + coachId + " is on this team.");
         }

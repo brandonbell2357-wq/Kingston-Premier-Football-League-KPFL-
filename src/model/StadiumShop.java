@@ -106,6 +106,19 @@ public class StadiumShop {
         return sale;
     }
 
+    // Puts a saved, already-completed sale back into the sales history (stock is not changed).
+    public void restoreSale(Sale sale) throws InvalidDataException, DuplicateEntryException {
+        if (sale == null || !sale.isCompleted()) {
+            throw new InvalidDataException("Only a completed sale can be restored.");
+        }
+        for (Sale existing : sales) {
+            if (existing.getSaleId().equalsIgnoreCase(sale.getSaleId())) {
+                throw new DuplicateEntryException("Sale " + sale.getSaleId() + " already exists.");
+            }
+        }
+        sales.add(sale);
+    }
+
     // ---------- Totals for the sales report ----------
 
     public BigDecimal getTotalSales() {
