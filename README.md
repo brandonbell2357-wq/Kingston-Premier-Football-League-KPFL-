@@ -10,8 +10,9 @@ This repository holds the group's six-week object-oriented programming project.
 | --- | --- |
 | Brandon Bell | Project and integration lead |
 | Theo-Jean Forester | To be assigned |
-| Landan Williams | To be assigned |
+| Landon Williams | To be assigned |
 | Lamar Martin| Fixtures and Stadium Leads  |
+| Roshaun Irving | To be assigned |
 
 ## Repository layout
 
