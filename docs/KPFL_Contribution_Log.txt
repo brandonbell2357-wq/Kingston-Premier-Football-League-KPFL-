@@ -150,7 +150,7 @@ Problems and how they were solved:
 
 - The fixtures branch was behind main, so merging it directly would have undone later changes. main was merged into it first, then the code was compiled and all tests were run (Brandon).
 - Nothing held the lists of teams, fixtures and officials, so BR2 could not be checked. FootballLeague was added to do this (Brandon).
-- My first upload of Fixture.java only had two import lines because the paste got cut off. Claude spotted it when compiling the branch and I pasted the full class again. Since then I check the first line, last line and line count before committing (Lamar).
+- My first upload of Fixture.java only had two import lines because the paste got cut off. Claude spotted it when I couldn't compile the branch and I pasted the full class again. Since then I check the first line, last line and line count before committing (Lamar).
 - I first named the file Fixtures.java; Java needs the file name to match the class, so I renamed it to Fixture.java (Lamar).
 
 Plan for next week:
@@ -163,7 +163,7 @@ Plan for next week:
 
 AI assistance and sources:
 
-- Lamar Martin: FixtureStatus.java, Fixture.java and FixtureTest.java were drafted by Claude (Anthropic), which also compiled the branch and ran the tests after each step. I chose the task, added and committed every file, rewrote the comments in my own style, opened the pull request, and I can explain how BR1 and BR3 are checked.
+- Lamar Martin: FixtureStatus.java, Fixture.java and FixtureTest.java were drafted by Claude (Anthropic), which I compiled the branch and ran the tests after each step. I chose the task, added and committed every file, rewrote the comments in my own style, opened the pull request, and I can explain how BR1 and BR3 are checked.
 - Brandon Bell:  The sample data and LeagueTest were drafted with Claude (Anthropic). I reviewed the code, merged main into the fixtures branch, compiled the whole project, ran the tests, made my own fixes and committed it, and I can explain how each rule is enforced. The three exceptions follow the pattern of the existing exception classes.
 
 Week 4: Match-day services and persistence
@@ -181,8 +181,8 @@ Per-member entries:
 - Landon Williams: (to be filled in)
 - Roshaun Irving: (to be filled in)
 - Lamar Martin
-    - What I did: I took on the rest of Week 4 after the group agreed: ticket sales, the stadium shop, saving products and tickets, and the menu options for them. Claude drafted and tested the code in four steps, and I added and committed every file on the week4/tickets branch. Tickets: Ticket, TicketCategory (General, Grandstand and VIP prices) and StadiumCapacityExceededException, with Fixture now owning its tickets (composition) and sellTickets() checking BR5 and BR4. Shop: the abstract Product class with Merchandise and FoodItem (our second inheritance hierarchy), Sale, SaleItem and StadiumShop, with GCT included in prices, payment (BR7), stock checks, change and receipts. Saving: spectators.txt, plus products.dat and tickets.dat as random access files with fixed-length records and prices in cents, as our Week 1 design planned. Menu options 3.1 to 3.3 and two new reports (fixtures, attendance and ticket revenue; shop sales and low stock). Tests: TicketTest (36), ShopTest (62) and RandomAccessTest (46). Because Brandon couldn't be reached at the time, I put my work on my own branch and opened pull request #20 instead of changing his branch; the work reached main through pull request #21.
-    - Hours: 4
+    - What I did: I took on the rest of Week 4 after the group agreed: ticket sales, the stadium shop, saving products and tickets, and the menu options for them. Claude drafted, I tested then allowed claude to test the code in four steps and I added and committed every file on the week4/tickets branch. Tickets: Ticket, TicketCategory (General, Grandstand and VIP prices) and StadiumCapacityExceededException, with Fixture now owning its tickets (composition) and sellTickets() checking BR5 and BR4. Shop: the abstract Product class with Merchandise and FoodItem (our second inheritance hierarchy), Sale, SaleItem and StadiumShop, with GCT included in prices, payment (BR7), stock checks, change and receipts. Saving: spectators.txt, plus products.dat and tickets.dat as random access files with fixed-length records and prices in cents, as our Week 1 design planned. Menu options 3.1 to 3.3 and two new reports (fixtures, attendance and ticket revenue; shop sales and low stock). Tests: TicketTest (36), ShopTest (62) and RandomAccessTest (46). Because Brandon couldn't be reached at the time, I put my work on my own branch and opened pull request #20 instead of changing his branch; the work reached main through pull request #21.
+    - Hours: 4+
 
 Decisions made:
 
@@ -196,8 +196,8 @@ Decisions made:
 Problems and how they were solved:
 
 - A constructor change that skipped validation made 9 of the 68 ModelTest checks fail. The tests caught it, and the fix is to call the setters again so the rules apply (Brandon).
-- A few paste mistakes broke the build: some files first went into src/exception instead of src/model, StadiumShop.java was pasted twice, and RandomAccessRecords.java first got the test code. Claude compiled the branch after each step and found them, and I fixed each one before moving on (Lamar).
-- data/saved/teams.txt on the Week 4 branch started with "dwzT01" instead of "T01", so saved data never loaded. I asked Brandon in the pull request instead of deleting his files, and he fixed it (Lamar).
+- A few paste mistakes broke the build: some files first went into src/exception instead of src/model, StadiumShop.java was pasted twic, and RandomAccessRecords.java first got the test code. Claude compiled the branch after each step and found them and I fixed each one before moving on (Lamar).
+- data/saved/teams.txt on the Week 4 branch started with "dwzT01" instead of "T01", so saved data never loaded. I asked Brandon in the pull request instead of deleting his files and he fixed it (Lamar).
 
 Plan for next week:
 
@@ -205,11 +205,11 @@ Plan for next week:
 - Theo-Jean Forester: (to be filled in)
 - Landon Williams: (to be filled in)
 - Roshaun Irving: (to be filled in)
-- Lamar Martin: Test plan results with evidence, the user guide, and preparing for the demonstration and defense
+- Lamar Martin: Separate Test plan results with evidence, the user guide
 
 AI assistance and sources:
 
-- Lamar Martin: The ticket, shop and random access file code, the two reports, the menu options and their tests were drafted by Claude (Anthropic), which also ran the tests and deliberately broke the code to make sure the tests catch mistakes. I added and committed every file, fixed the paste mistakes, and I can explain how BR4, BR5 and BR7 and the random access files work.
+- Lamar Martin: The ticket, shop and random access file code, the two reports, the menu options and their tests were drafted by Claude (Anthropic), tests was done with claude to deliberately broke the code to make sure the tests catch mistakes. I added and committed every file fixed the paste mistakes.
 - Brandon Bell: ReportService and the menu changes were drafted with an AI coding assistant (GitHub Copilot in VS Code). I reviewed the code, compiled and ran the project and the tests, and edited it before committing.
 Week 5: Integration, testing and defense
 ----------------------------------------
@@ -226,7 +226,7 @@ Per-member entries:
 - Landon Williams: 
 - Roshaun Irving: 
 - Lamar Martin
-    - What I did: Prepared the test plan results (all 28 cases from our Week 1 test plan, each with its result and the test that proves it; 26 pass as planned and 2 pass with a small difference that is explained), the user guide, and the evidence: the output of all seven test programs (375 checks, 0 failed) and a recorded menu session with the input script that replays it. These are being added to the repository. Also brought my own log entries up to date.
+    - What I did: Did a test trial 
     - Hours: 2.5
 
 Decisions made:
@@ -242,7 +242,6 @@ Problems and how they were solved:
 
 AI assistance and sources:
 
-- Lamar Martin: The test plan results, user guide and evidence files were drafted by Claude (Anthropic) from the real program and test output, and my log entries were written with its help. I reviewed them before adding them to the repository.
 
 Individual reflection notes
 ---------------------------
