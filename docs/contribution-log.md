@@ -48,7 +48,7 @@ Where this file lives: `docs/contribution-log.md`
 
 | Member | Task |
 | --- | --- |
-| Brandon Bell | |
+| Brandon Bell | Create the `Person` class and its subclasses, review the exceptions and fix errors in the menu |
 | Theo-Jean Forester | |
 | Landon Williams | |
 | Roshaun Irving |  |
@@ -108,7 +108,7 @@ Remaining cleanup raised as issue #9 (not fixed yet): a personal VS Code workspa
 
 | Member | Task |
 | --- | --- |
-| Brandon Bell | |
+| Brandon Bell | Create the three Week 3 business-rule exceptions, merge the fixtures work with `main` and add the league class that holds teams and fixtures |
 | Theo-Jean Forester | |
 | Landon Williams |  |
 | Roshaun Irving |  |
@@ -206,14 +206,14 @@ Used Claude (Anthropic) to review and compile the Week 2 code to explain a few o
 
 ## Week 5: Integration, testing and defense
 
-**Dates worked:** TBD
+**Dates worked:** 2026-11-27 to 2026-11-28
 **Checkpoint deliverable:** full system, test report, user guide, technical report, reflections, demonstration
 
 ### Per-member entries
 
 | Member | What I did | Hours | Evidence |
 | --- | --- | --- | --- |
-| Brandon Bell | | | |
+| Brandon Bell | Updated the UML to match the final code (new two-page diagram for the domain model and for exceptions, services and storage). Wrote the compile, run and test instructions in the README and added `out/` and `data/saved/` to `.gitignore`. Added Roshaun Irving to the README and this log. Compiled the whole project and ran all seven test programs (375 checks, all passing). Wrote the technical report. | TBC | `docs/kpfl-uml-week5.drawio`, README, `.gitignore`, `docs/contribution-log.md`, technical report |
 | Theo-Jean Forester | | | |
 | Landon Williams | | | |
 | Roshaun Irving |  |  |  |
@@ -221,15 +221,18 @@ Used Claude (Anthropic) to review and compile the Week 2 code to explain a few o
 
 ### Decisions made
 
-- TBD
+- The Week 1 UML file is kept and the final diagram is a new file, so the design change from Week 1 to the final code can be shown (Brandon).
+- The README holds the compile and run steps and the technical report repeats them in an appendix (Brandon).
+- The minimum player age (16) and treating GCT as already included in shop prices stay as placeholders until the lecturer confirms them (Brandon).
 
 ### Problems and how they were solved
 
-- TBD
+- The Week 1 UML had no `Sale`, `SaleItem`, `StandingsEntry` or enum classes and used `double` for money. The diagram was rebuilt from the final code instead of patched (Brandon).
+- The `data/saved/` folder was committed on the Week 4 branch. A `.gitignore` rule was added, and the saved files still have to be removed from Git with `git rm -r --cached data/saved` (Brandon).
 
 ### AI assistance and sources
 
-- TBD
+- Brandon Bell: the Week 5 UML diagram, the README run instructions and the technical report were drafted with Claude (Anthropic). I reviewed them against the code, and Claude ran the compile and the test programs to check the results. The group must still check the technical report's team table.
 
 ---
 
