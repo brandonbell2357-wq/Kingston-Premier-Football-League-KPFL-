@@ -175,7 +175,7 @@ Used Claude (Anthropic) to review and compile the Week 2 code to explain a few o
 | --- | --- | --- | --- |
 | Brandon Bell | Added `ReportService` with search for teams, players, stadiums and fixtures and three reports (league standings, team directory, stadium report), and connected them to the Reports menu. Cleaned the service code (removed an unused field) and merged the work through pull request #16. | 3 | [ReportService](https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-/commit/6a6d1f0), [service refactor](https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-/commit/2c1ab4a), [menu search and reports](https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-/commit/5c8d538), [pull request #16](https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-/pull/16), `src/service/ReportService.java` |
 | Theo-Jean Forester | | | |
-| Landon Williams | | | |
+| Landon Williams | Already added code review & background project decision making| 2| |
 | Roshaun Irving |  |  |  |
 | Lamar | | | |
 
@@ -215,7 +215,7 @@ Used Claude (Anthropic) to review and compile the Week 2 code to explain a few o
 | --- | --- | --- | --- |
 | Brandon Bell | Updated the UML to match the final code (new two-page diagram for the domain model and for exceptions, services and storage). Wrote the compile, run and test instructions in the README and added `out/` and `data/saved/` to `.gitignore`. Added Roshaun Irving to the README and this log. Compiled the whole project and ran all seven test programs (375 checks, all passing). Wrote the technical report. | TBC | `docs/kpfl-uml-week5.drawio`, README, `.gitignore`, `docs/contribution-log.md`, technical report |
 | Theo-Jean Forester | | | |
-| Landon Williams | | | |
+| Landon Williams | Did additional code testing and review to be prepared for presentation.|1.5 | |
 | Roshaun Irving |  |  |  |
 | Lamar | | | |
 
