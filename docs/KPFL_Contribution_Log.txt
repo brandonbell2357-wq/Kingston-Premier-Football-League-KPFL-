@@ -86,13 +86,13 @@ Decisions made:
 
 Problems and how they were solved:
 Problem 0: Preventing empty or invalid string inputs for registration numbers and stadium names.
-Solution: Added trim and null/blank checks in class constructors throwing \IllegalArgumentException\.
+Solution: Added trim and null/blank checks in the constructors and setters, throwing InvalidDataException.
 
 Problem 1: Two different console menus. Main.java had its own menu (options 1–5, exit on 5), while Menu.java had a different, more complete menu (options 1–4, exit on 0, with submenus) that was never called.
 Solution: Rewrote Main.java so it only prints the title banner and calls new Menu().run(). Menu is now the single console menu. The demo Stadium/FootballTeam creation in Main was removed.
 
 Problem 2: Program crashed when input ended. When the input stream ended (Ctrl+D / Ctrl+Z, or piped input ran out), scanner.nextLine() threw NoSuchElementException and the program stopped with an error.
-Solution: In Menu.readInt(), check scanner.hasNextLine() before reading. If there is no more input, return 0, which means "Back" in a submenu and "Save and Exit" in the main menu, so the program closes cleanly.
+Solution: In Menu.readInt(), check scanner.hasNextLine() before reading. If there is no more input, it returns the menu's last option ("Return to Main Menu" in a submenu, "Save Data & Exit" in the main menu), so the program closes cleanly. I also changed the menu so it matches the Console Menu Design in section 8 of our Week 1 document.
 
 Problem 3: Default constructors created people with an ID that could never change. Person() sets the ID to "000", and id was declared final, so an object made with a default constructor (for example new Player()) could never get a real ID. Two default players on the same team clashed with "A player with ID 000 is already on this team".
 Solution: Removed final from Person.id and added a setId() setter that rejects null or blank IDs, matching the validation in the constructor. Also corrected the comments in Spectator and LeagueCommissioner, which wrongly said the default constructor uses "empty text" (it actually sets ID "000" and name/gender "N/A").
@@ -112,7 +112,7 @@ Plan for next week:
 - Lamar Martin: Implement the Fixture class and match result recording (points for win/draw/loss), add any fixture-related exceptions, and collaborate on standings logic
 
 AI assistance and sources:
-Used Gemini Notebook to draft the code for FootballTeam.java. Lamar Martin changed and tested the code; it was uploaded to the repository by Brandon Bell.
+Used Gemini Notebook to draft the code for Stadium.java and FootballTeam.java. Lamar Martin checked, changed and tested the code; it was uploaded to the repository by Brandon Bell.
 
 Used Claude (Anthropic) to review and compile the Week 2 code to explain a few of the issues found. Claude explained and how to fix; Lamar Martin made every edit, opened the pull request and raised issue #9.
 
@@ -131,18 +131,27 @@ Per-member entries:
     - What I did: Create the StandingsService(), MatchResult() & standingsEntry() classes
     - Hours: 3
 - Roshaun Irving:
-- Lamar: 
+- Lamar Martin
+    - What I did: I took Week 3 bullet 1 (fixtures, stadium assignment and official assignment) because it fits my role as Fixtures & Stadiums Lead and builds on the Stadium and FootballTeam classes from Week 2. Claude (Anthropic) drafted the code and tests one step at a time, and I added and committed each step myself on the week3/fixtures branch: the FixtureStatus enum, then the Fixture class with BR1 (only registered teams, and a team can't play itself), then stadium assignment with occupancy counted per fixture (getOccupancy, getSeatsRemaining, hasSeatsFor), then official assignment with the BR3 check. clashesWith() and involves() from Fixture are what FootballLeague uses for BR2. I added FixtureTest (43 checks covering normal, boundary and invalid cases for BR1 and BR3), opened pull request #14 and asked the group who would build FootballLeague, since BR2 and the menu depended on it.
+    - Hours: 3
+
 Decisions made:
 
 - FootballLeague holds the lists and enforces rules that need more than one fixture (BR2 and stadium clashes); Fixture enforces BR1, BR3 and BR8 itself (Brandon).
 - Only an identical date and time counts as a clash; the same day at another time is allowed, as in the test plan (Brandon).
 - Standings are rebuilt from completed fixtures and are not stored (Brandon).
 - Sample data includes a pending and a suspended team so BR1 can be demonstrated from the menu (Brandon).
+- Fixture dates and times use LocalDate and LocalTime, so an impossible date like 31 February is rejected and clashes can be compared exactly (Lamar).
+- Fixture has no public setStatus(), so the only way to complete a fixture is with a valid result (BR8) (Lamar).
+- A copied fixture shares its teams, stadium and officials, because a fixture only refers to them (association) (Lamar).
+- assignOfficial() is given the other fixtures, because one fixture can't see the rest; the league passes them in (Lamar).
 
 Problems and how they were solved:
 
 - The fixtures branch was behind main, so merging it directly would have undone later changes. main was merged into it first, then the code was compiled and all tests were run (Brandon).
 - Nothing held the lists of teams, fixtures and officials, so BR2 could not be checked. FootballLeague was added to do this (Brandon).
+- My first upload of Fixture.java only had two import lines because the paste got cut off. Claude spotted it when compiling the branch and I pasted the full class again. Since then I check the first line, last line and line count before committing (Lamar).
+- I first named the file Fixtures.java; Java needs the file name to match the class, so I renamed it to Fixture.java (Lamar).
 
 Plan for next week:
 
@@ -150,10 +159,11 @@ Plan for next week:
 - Theo-Jean Forester: (to be filled in)
 - Landon Williams: (to be filled in)
 - Roshaun Irving: (to be filled in)
-- Lamar: (to be filled in)
+- Lamar Martin: Ticket sales with capacity monitoring (BR4, BR5) and the stadium shop with GCT, payment, change and receipts (BR7)
 
 AI assistance and sources:
 
+- Lamar Martin: FixtureStatus.java, Fixture.java and FixtureTest.java were drafted by Claude (Anthropic), which also compiled the branch and ran the tests after each step. I chose the task, added and committed every file, rewrote the comments in my own style, opened the pull request, and I can explain how BR1 and BR3 are checked.
 - Brandon Bell:  The sample data and LeagueTest were drafted with Claude (Anthropic). I reviewed the code, merged main into the fixtures branch, compiled the whole project, ran the tests, made my own fixes and committed it, and I can explain how each rule is enforced. The three exceptions follow the pattern of the existing exception classes.
 
 Week 4: Match-day services and persistence
@@ -170,16 +180,24 @@ Per-member entries:
 - Theo-Jean Forester: (to be filled in)
 - Landon Williams: (to be filled in)
 - Roshaun Irving: (to be filled in)
-- Lamar: (to be filled in)
+- Lamar Martin
+    - What I did: I took on the rest of Week 4 after the group agreed: ticket sales, the stadium shop, saving products and tickets, and the menu options for them. Claude drafted and tested the code in four steps, and I added and committed every file on the week4/tickets branch. Tickets: Ticket, TicketCategory (General, Grandstand and VIP prices) and StadiumCapacityExceededException, with Fixture now owning its tickets (composition) and sellTickets() checking BR5 and BR4. Shop: the abstract Product class with Merchandise and FoodItem (our second inheritance hierarchy), Sale, SaleItem and StadiumShop, with GCT included in prices, payment (BR7), stock checks, change and receipts. Saving: spectators.txt, plus products.dat and tickets.dat as random access files with fixed-length records and prices in cents, as our Week 1 design planned. Menu options 3.1 to 3.3 and two new reports (fixtures, attendance and ticket revenue; shop sales and low stock). Tests: TicketTest (36), ShopTest (62) and RandomAccessTest (46). Because Brandon couldn't be reached at the time, I put my work on my own branch and opened pull request #20 instead of changing his branch; the work reached main through pull request #21.
+    - Hours: 4
 
 Decisions made:
 
 - Search and reports sit in a separate ReportService so the menu only asks for results and prints them (Brandon).
 - Reports are built from the league's data rather than stored (Brandon).
+- A ticket costs the stadium price times its category factor (1.00, 1.50 or 2.50), and the price is stored in the ticket when it is sold (Lamar).
+- Shop prices include 15% GCT, so the GCT is total x 15/115 and the subtotal is the total minus the GCT (Lamar).
+- Low stock is 5 or fewer for merchandise and 20 or fewer for food, using an overridden getLowStockThreshold() (polymorphism) (Lamar).
+- Products and tickets are saved in random access files; text that is too long for its field is refused instead of being cut off (Lamar).
 
 Problems and how they were solved:
 
 - A constructor change that skipped validation made 9 of the 68 ModelTest checks fail. The tests caught it, and the fix is to call the setters again so the rules apply (Brandon).
+- A few paste mistakes broke the build: some files first went into src/exception instead of src/model, StadiumShop.java was pasted twice, and RandomAccessRecords.java first got the test code. Claude compiled the branch after each step and found them, and I fixed each one before moving on (Lamar).
+- data/saved/teams.txt on the Week 4 branch started with "dwzT01" instead of "T01", so saved data never loaded. I asked Brandon in the pull request instead of deleting his files, and he fixed it (Lamar).
 
 Plan for next week:
 
@@ -187,10 +205,11 @@ Plan for next week:
 - Theo-Jean Forester: (to be filled in)
 - Landon Williams: (to be filled in)
 - Roshaun Irving: (to be filled in)
-- Lamar: (to be filled in)
+- Lamar Martin: Test plan results with evidence, the user guide, and preparing for the demonstration and defense
 
 AI assistance and sources:
 
+- Lamar Martin: The ticket, shop and random access file code, the two reports, the menu options and their tests were drafted by Claude (Anthropic), which also ran the tests and deliberately broke the code to make sure the tests catch mistakes. I added and committed every file, fixed the paste mistakes, and I can explain how BR4, BR5 and BR7 and the random access files work.
 - Brandon Bell: ReportService and the menu changes were drafted with an AI coding assistant (GitHub Copilot in VS Code). I reviewed the code, compiled and ran the project and the tests, and edited it before committing.
 Week 5: Integration, testing and defense
 ----------------------------------------
@@ -206,7 +225,10 @@ Per-member entries:
 - Theo-Jean Forester: 
 - Landon Williams: 
 - Roshaun Irving: 
-- Lamar: 
+- Lamar Martin
+    - What I did: Prepared the test plan results (all 28 cases from our Week 1 test plan, each with its result and the test that proves it; 26 pass as planned and 2 pass with a small difference that is explained), the user guide, and the evidence: the output of all seven test programs (375 checks, 0 failed) and a recorded menu session with the input script that replays it. These are being added to the repository. Also brought my own log entries up to date.
+    - Hours: 2.5
+
 Decisions made:
 
 - The Week 1 UML file is kept and the final diagram is a new file, so the design change from Week 1 to the final code can be shown (Brandon).
@@ -220,6 +242,7 @@ Problems and how they were solved:
 
 AI assistance and sources:
 
+- Lamar Martin: The test plan results, user guide and evidence files were drafted by Claude (Anthropic) from the real program and test output, and my log entries were written with its help. I reviewed them before adding them to the repository.
 
 Individual reflection notes
 ---------------------------
