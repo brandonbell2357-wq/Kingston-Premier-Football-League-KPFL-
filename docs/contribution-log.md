@@ -1,6 +1,6 @@
 # KPFL Project: Contribution Log
 
-Group members: Brandon Bell, Theo-Jean Forester, Landon Williams, Lamar Martin, Roshaun Irving
+Group members: Brandon Bell, Theo-Jean Forester, Landan Williams, Lamar Martin, Roshaun Irving
 Repository: https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-
 Where this file lives: `docs/contribution-log.md`
 
