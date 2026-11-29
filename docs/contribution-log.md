@@ -1,6 +1,6 @@
 # KPFL Project: Contribution Log
 
-Group members: Brandon Bell, Theo-Jean Forester, Landan Williams, Lamar Martin
+Group members: Brandon Bell, Theo-Jean Forester, Landon Williams, Lamar Martin, Roshaun Irving
 Repository: https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-
 Where this file lives: `docs/contribution-log.md`
 
@@ -30,7 +30,8 @@ Where this file lives: `docs/contribution-log.md`
 | --- | --- | --- | --- | --- |
 | Brandon Bell | Project and integration lead | Set up the repository folders, reviewed the requirements document, Created the UML class diagram and contributed to finding requirements| 3.5| [Week 1 requirements PDF](week1/KPFL_Week_1_Requirements_and_Design.pdf) |
 | Theo-Jean Forester | TBD (roles not yet assigned) | | | |
-| Landan Williams | TBD (roles not yet assigned) | | | |
+| Landon Williams | TBD (roles not yet assigned) | | | |
+| Roshaun Irving | TBD (role not yet assigned) |  |  |  |
 | Lamar Martin| Fixtures & Stadiums Lead |Audited the 28-case initial test plan matrix across normal, boundary and invalid scenarios. Verified all 13 OOP relationship justifications (inheritance, aggregation, composition, association) against domain model requirements. | 3 |  [Week 1 requirements PDF](week1/KPFL_Week_1_Requirements_and_Design.pdf) |
 
 ### Decisions made
@@ -49,7 +50,8 @@ Where this file lives: `docs/contribution-log.md`
 | --- | --- |
 | Brandon Bell | |
 | Theo-Jean Forester | |
-| Landan Williams | |
+| Landon Williams | |
+| Roshaun Irving |  |
 | Lamar Martin| Implementation of staduim, footballteam entity in java|
 
 ### AI assistance and sources
@@ -70,7 +72,8 @@ Where this file lives: `docs/contribution-log.md`
 | --- | --- | --- | --- |
 | Brandon Bell |Created person class and its derived classes. Reviewed exceptions and fixing errors within the menu class.| 4| [Person refactor](https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-/commit/fc2a358), [MatchOfficial update](https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-/commit/9f9adfb), [Menu](https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-/commit/95b8c33), [PR #8](https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-/pull/8), [PR #11](https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-/pull/11) |
 | Theo-Jean Forester | | | |
-| Landan Williams | Creation Of custom exception classes and Implementing then on existing classes | 4| |
+| Landon Williams | Creation Of custom exception classes and Implementing then on existing classes | 4| |
+| Roshaun Irving |  |  |  |
 | Lamar Martin | Developed the Stadium and FootballTeam domain entity classes (field encapsulation and input validation) with AI assistance: Gemini drafted the code, and I checked, changed and tested it. The files were uploaded to the repository by Brandon Bell. Following an AI-assisted code review with (Claude), made and committed 4 fixes on branch fix/review-issues and raised issue #9 for the remaining cleanup, assigned to the authors. | 4.1 + (2) | src/model/Stadium.java, src/model/FootballTeam.java (uploaded by Brandon Bell),[pull request #10](https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-/pull/10), [issue #9](https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-/issues/9) |
 
 ### Decisions made
@@ -98,7 +101,7 @@ Problem 4: A team could be created with a squad size of 0. FootballTeam.setSquad
 Solution: Changed the check in setSquadSize() to squadSize < 1, with the message "Squad size must be at least 1".
 
 ### Remaining issues
-Remaining cleanup raised as issue #9 (not fixed yet): a personal VS Code workspace file committed in src/exception, a split package line in UnderageException.java, a stray /// line in FootballTeam.java, and wrong indentation in Coach.java. Assigned to Brandon Bell and Landan Williams, with step-by-step instructions in the issue.
+Remaining cleanup raised as issue #9 (not fixed yet): a personal VS Code workspace file committed in src/exception, a split package line in UnderageException.java, a stray /// line in FootballTeam.java, and wrong indentation in Coach.java. Assigned to Brandon Bell and Landon Williams, with step-by-step instructions in the issue.
 
 
 ### Plan for next week
@@ -107,7 +110,8 @@ Remaining cleanup raised as issue #9 (not fixed yet): a personal VS Code workspa
 | --- | --- |
 | Brandon Bell | |
 | Theo-Jean Forester | |
-| Landan Williams |  |
+| Landon Williams |  |
+| Roshaun Irving |  |
 | Lamar Martin | Implement the Fixture class and match result recording (points for win/draw/loss), add any fixture-related exceptions, and collaborate on standings logic |
 
 ### AI assistance and sources
@@ -128,7 +132,8 @@ Used Claude (Anthropic) to review and compile the Week 2 code to explain a few o
 | --- | --- | --- | --- |
 | Brandon Bell | Created the three Week 3 business-rule exceptions (`TeamNotEligibleException`, `SchedulingConflictException`, `FixtureStateException`). Merged the fixtures work with `main`, added `FootballLeague` (lists of teams, stadiums, officials and fixtures; BR2 team clash and stadium clash checks; result recording and standings), connected the team, squad, stadium, official, fixture, result and standings menu options so each exception shows a clear message, added sample data for demonstrations, and wrote `LeagueTest` (60 checks). Reviewed, compiled and ran all three test files (171 checks). | 3 | [exceptions commit](https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-/commit/5b13c3f), [pull request #12](https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-/pull/12), [FootballLeague, menu and tests](https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-/commit/0746444), [pull request #16](https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-/pull/16), `src/model/FootballLeague.java`, `test/LeagueTest.java` |
 | Theo-Jean Forester | | | |
-| Landan Williams |Create the StandingsService(), MatchResult() & standingsEntry() classes| 3 | |
+| Landon Williams |Create the StandingsService(), MatchResult() & standingsEntry() classes| 3 | |
+| Roshaun Irving |  |  |  |
 | Lamar | | | |
 
 ### Decisions made
@@ -149,7 +154,8 @@ Used Claude (Anthropic) to review and compile the Week 2 code to explain a few o
 | --- | --- |
 | Brandon Bell | Search facilities and reports (`ReportService`) and their menu options |
 | Theo-Jean Forester | |
-| Landan Williams | |
+| Landon Williams | |
+| Roshaun Irving |  |
 | Lamar | |
 
 ### AI assistance and sources
@@ -169,7 +175,8 @@ Used Claude (Anthropic) to review and compile the Week 2 code to explain a few o
 | --- | --- | --- | --- |
 | Brandon Bell | Added `ReportService` with search for teams, players, stadiums and fixtures and three reports (league standings, team directory, stadium report), and connected them to the Reports menu. Cleaned the service code (removed an unused field) and merged the work through pull request #16. | 3 | [ReportService](https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-/commit/6a6d1f0), [service refactor](https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-/commit/2c1ab4a), [menu search and reports](https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-/commit/5c8d538), [pull request #16](https://github.com/brandonbell2357-wq/Kingston-Premier-Football-League-KPFL-/pull/16), `src/service/ReportService.java` |
 | Theo-Jean Forester | | | |
-| Landan Williams | | | |
+| Landon Williams | | | |
+| Roshaun Irving |  |  |  |
 | Lamar | | | |
 
 ### Decisions made
@@ -187,7 +194,8 @@ Used Claude (Anthropic) to review and compile the Week 2 code to explain a few o
 | --- | --- |
 | Brandon Bell | Integrate all modules, update the UML to match the code, final testing and the demonstration |
 | Theo-Jean Forester | |
-| Landan Williams | |
+| Landon Williams | |
+| Roshaun Irving |  |
 | Lamar | |
 
 ### AI assistance and sources
@@ -207,7 +215,8 @@ Used Claude (Anthropic) to review and compile the Week 2 code to explain a few o
 | --- | --- | --- | --- |
 | Brandon Bell | | | |
 | Theo-Jean Forester | | | |
-| Landan Williams | | | |
+| Landon Williams | | | |
+| Roshaun Irving |  |  |  |
 | Lamar | | | |
 
 ### Decisions made
@@ -232,5 +241,6 @@ Each member keeps short notes here during the project and turns them into the fi
 | --- | --- | --- |
 | Brandon Bell | | |
 | Theo-Jean Forester | | |
-| Landan Williams | | |
+| Landon Williams | | |
+| Roshaun Irving |  |  |
 | Lamar | | |
