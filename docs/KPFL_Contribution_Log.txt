@@ -26,7 +26,8 @@ Per-member entries:
     - What I did: Set up the repository folders, reviewed the requirements document, Created the UML class diagram and contributed to finding requirements
     - Hours: 3.5
 - Theo-Jean Forester
-    - Role: TBD (roles not yet assigned)
+    - Role:  Project and integration lead
+    -What I did: I heped my group during the initial planning phase by helping define the system's business rules and validation strategy. 
 - Landon Williams
     - Role: TBD (roles not yet assigned)
 - Roshaun Irving
@@ -68,6 +69,8 @@ Per-member entries:
     - What I did: Created person class and its derived classes. Reviewed exceptions and fixing errors within the menu class.
     - Hours: 4
 - Theo-Jean Forester: 
+    - What I did: Implemented data validation in the constructors and mutators for the different classes
+    - Hours: 3
 - Landon Williams
     - What I did: Creation Of custom exception classes and Implementing then on existing classes
     - Hours: 4
@@ -106,7 +109,7 @@ Remaining cleanup raised as issue #9 (not fixed yet): a personal VS Code workspa
 Plan for next week:
 
 - Brandon Bell: Create the three Week 3 business-rule exceptions, merge the fixtures work with main and add the league class that holds teams and fixtures
-- Theo-Jean Forester: (to be filled in)
+- Theo-Jean Forester: Implement the league points system (win = 3, draw = 1, loss = 0) to calculate and update team standings from match results.
 - Landon Williams: (to be filled in)
 - Roshaun Irving: (to be filled in)
 - Lamar Martin: Implement the Fixture class and match result recording (points for win/draw/loss), add any fixture-related exceptions, and collaborate on standings logic
@@ -127,7 +130,10 @@ Per-member entries:
 - Brandon Bell
     - What I did: Created the three Week 3 business-rule exceptions (TeamNotEligibleException, SchedulingConflictException, FixtureStateException). Merged the fixtures work with main, added FootballLeague (lists of teams, stadiums, officials and fixtures; BR2 team clash and stadium clash checks; result recording and standings), connected the team, squad, stadium, official, fixture, result and standings menu options so each exception shows a clear message, added sample data for demonstrations, and wrote LeagueTest (60 checks). Reviewed, compiled and ran all three test files (171 checks).
     - Hours: 3
-- Theo-Jean Forester: - Landon Williams
+- Theo-Jean Forester: 
+    -What I did: Implemented the league points system (3 points for a win, 1 for a draw, and 0 for a loss) to calculate and update team standings based on match results 
+    -Hours: 2
+- Landon Williams
     - What I did: Create the StandingsService(), MatchResult() & standingsEntry() classes
     - Hours: 3
 - Roshaun Irving:
