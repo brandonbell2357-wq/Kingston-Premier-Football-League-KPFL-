@@ -240,17 +240,3 @@ Problems and how they were solved:
 - The Week 1 UML had no Sale, SaleItem, StandingsEntry or enum classes and used double for money. The diagram was rebuilt from the final code instead of patched (Brandon).
 - The data/saved/ folder was committed on the Week 4 branch. A .gitignore rule was added, and the saved files still have to be removed from Git with git rm -r --cached data/saved (Brandon).
 
-AI assistance and sources:
-
-
-Individual reflection notes
----------------------------
-
-Each member keeps short notes here during the project and turns them into the final reflection.
-
-- Brandon Bell:
-- Theo-Jean Forester: 
-- Landon Williams: 
-- Roshaun Irving: 
-- Lamar: 
-
